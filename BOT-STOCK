@@ -14,17 +14,22 @@ function doPost(e) {
 
   // Read sheet data
   var values = sheet.getRange(2, 1, sheet.getLastRow() - 1, sheet.getLastColumn()).getValues();
-
+  var userCommand = userMsg.split(',');
+  if(userCommand[0] == "add"){
   for (var i = 0; i < values.length; i++) {
-    if (values[i][0] == userMsg) {
-
+    if (values[i][0] == userCommand[1]){
       var row = i + 2;
-
-      var title = sheet.getRange(row, 2).getValue();   // B
+      // var data = sheet.getRange(i, 2).getValue();
+      //var title = sheet.getRange(row, 2).getValue();   // B
+      var title = userCommand[1];
       var place = sheet.getRange(row, 3).getValue();   // C
       var time  = sheet.getRange(row, 4).getValue();   // D
-      var rate  = sheet.getRange(row, 5).getValue();   // E
+      // var rate  = sheet.getRange(row, 5).getValue();   // E
       var image = sheet.getRange(row, 6).getValue();   // F
+      var data = userCommand[1];
+      var amout = sheet.getRange(row,5).getValue();
+      var Update_amout = parseInt(amout) + parseInt(userCommand[2]);
+      sheet.getRange(i,5).setValue(Update_amout).toString;
 
       var flex = {
         fulfillmentMessages: [
@@ -69,7 +74,7 @@ function doPost(e) {
                       },
                       {
                         type: "text",
-                        text: "คงเหลือ " + rate,
+                        text: "คงเหลือ " + Update_amout,
                         size: "sm",
                         color: "#999999",
                         margin: "md"
@@ -88,7 +93,7 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
   }
-
+  
   // Fallback if no match
   return ContentService.createTextOutput(JSON.stringify({
     fulfillmentMessages: [
@@ -104,4 +109,5 @@ function doPost(e) {
       }
     ]
   })).setMimeType(ContentService.MimeType.JSON);
+  }
 }
